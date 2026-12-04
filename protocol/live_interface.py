@@ -1,3 +1,4 @@
+'''
 import asyncio
 import pyaudio
 from google.genai import types
@@ -83,3 +84,5 @@ class LiveInterface(BaseInterface):
                 print("\nFinalizando Modo Live...")
             finally:
                 p.terminate()
+
+'''

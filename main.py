@@ -11,7 +11,7 @@ from tools.datetime_tool import get_current_time
 from agent.dataConfig import cargar_system_prompt
 from protocol.console_interface import ConsoleInterface
 from protocol.tts_interface import TTSInterface
-from protocol.live_interface import LiveInterface
+#from protocol.live_interface import LiveInterface
 
 
 load_dotenv()
@@ -28,13 +28,13 @@ def main():
         config=types.GenerateContentConfig(
             system_instruction=system_instruction_text, #las instrucciones que el modelo tiene en cuenta para su funcionamiento(system_prompt)
             tools=[get_current_time, get_current_weather],
-            temperature=0.7 #Esto mientras mas bajo hace al modelo más determinista, enfocado y predecible(0-0.3). Mientras más alto es más creativo, diverso y abierto el modelo (0.7-1). En algunos modelos se puede llegar a 2, revisar si lo permite el modelo y si es conveniente
+            temperature=1.0 #Esto mientras mas bajo hace al modelo más determinista, enfocado y predecible(0-0.3). Mientras más alto es más creativo, diverso y abierto el modelo (0.7-1). En algunos modelos se puede llegar a 2, revisar si lo permite el modelo y si es conveniente
         )
     )
 
-    #interfaz = ConsoleInterface() #Cambio de Interfaz según se necesite
+    interfaz = ConsoleInterface() #Cambio de Interfaz según se necesite
     #interfaz = TTSInterface(client)
-    interfaz = LiveInterface(client)
+    #interfaz = LiveInterface(client)
     interfaz.start(chat)
 
 if __name__ == "__main__":

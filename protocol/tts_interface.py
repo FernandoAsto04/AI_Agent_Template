@@ -57,4 +57,4 @@ class TTSInterface(BaseInterface):
                 print(f"\nAgente: {response.text}")
                 self._speak_gemini(response.text)
             except Exception as e:
-                print("f\n[Error temporal]: {e}")
+                print(f"\n[Error temporal]: {e}")
